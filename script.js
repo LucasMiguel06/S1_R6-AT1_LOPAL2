@@ -1,52 +1,42 @@
-let personagem = [];
+let produtos = [];
+let soma = 0;
 
-for (let i = 0; i < 1; i++) {
-    let nome 
-    
+for (let i = 0; i < 5; i++){
+    let nome; 
+
     while (true) {
-        nome = prompt("Escreva o nome do personagem:");
-        if (nome.trim() === "") {
-           alert("Nome indisponivel!");
-        } else {
-            break
+        nome = prompt("Escreva o nome do produto:");
+       
+        if (nome.trim() == "") {
+            alert("Nome indisponivel!")
+        }else {
+            break; 
         }
     }
 
-    let obra;
+    let preço;
 
-        while (true) {
-            obra = prompt("Escreva o nome da obra do personagem:");
-            if (obra.trim() === "") {
-                alert("Nome indisponivel!");
-            } else {
-                break;
-            }
+    while (true) {
+        preço = Number(prompt("Escreva o preço do produto:"));
+        if (isNaN(preço)) {
+            alert("Não digitou um número!");
+        } else {
+            break;
         }
-        
-        let tipo;
-
-        while (true) {
-            tipo = prompt("Escreva o tipo da obra:");
-            if (tipo.trim() === "") {
-                alert("Tipo indisponivel!");
-            } else {
-                break;
-            }
-        }
-
-        personagem [i] = {
-            nomePersonagem: nome,
-            nomeObra: obra,
-            tipoObra: tipo
-        }
+    }
+    produtos [i] = {
+        nomeProduto:nome,
+        precoProduto:preço 
+    }
 }
 
-let mensagem = "-----------PERSONAGENS ------------\n\n";
+let mensagem = "------- Produtos e custos -------\n\n";
 
-for (let i = 0; i < personagem.length; i++) {
-    mensagem += "Nome do Personagem: " + personagem[i].nomePersonagem + "\n";
-    mensagem += "Nome da Obra: " + personagem[i].nomeObra + "\n";
-    mensagem += "Tipo da Obra: " + personagem[i].tipoObra + "\n";
+for (let i = 0; i < produtos.length; i++) {
+    mensagem += "Produto: " + produtos[i].nomeProduto + "\n" 
+    mensagem += "Preço: " + produtos[i].precoProduto + "\n";
+    mensagem += "-----------------------------\n";
+    soma += produtos[i].precoProduto;
 }
-
+mensagem += "Total: R$ " + soma.toFixed(2) + "\n";
 alert(mensagem);
