@@ -19,24 +19,34 @@ for (let i = 0; i < 5; i++){
     while (true) {
         preço = Number(prompt("Escreva o preço do produto:"));
         if (isNaN(preço)) {
-            alert("Não digitou um número!");
+            alert("não digitou um numero!");
         } else {
             break;
         }
     }
     produtos [i] = {
         nomeProduto:nome,
-        precoProduto:preço 
+        preçoProduto:preço 
     }
 }
 
-let mensagem = "------- Produtos e custos -------\n\n";
+let Barato = produtos[0];
 
 for (let i = 0; i < produtos.length; i++) {
-    mensagem += "Produto: " + produtos[i].nomeProduto + "\n" 
-    mensagem += "Preço: " + produtos[i].precoProduto + "\n";
-    mensagem += "-----------------------------\n";
-    soma += produtos[i].precoProduto;
+    soma += produtos[i].preçoProduto;   
+    if (produtos[i].preçoProduto < Barato.preçoProduto) {
+        Barato = produtos[i];
+    }   
 }
-mensagem += "Total: R$ " + soma.toFixed(2) + "\n";
-alert(mensagem);
+
+let Caro = produtos[0];
+
+for (let i = 0; i < produtos.length; i++) {
+    if (produtos[i].preçoProduto > Caro.preçoProduto) {
+        Caro = produtos[i];
+    }
+}
+
+
+alert(`O produto mais barato é ${Barato.nomeProduto} e custa R$${Barato.preçoProduto.toFixed(2)}`);
+alert(`O produto mais caro é ${Caro.nomeProduto} e custa R$${Caro.preçoProduto.toFixed(2)}.`);
